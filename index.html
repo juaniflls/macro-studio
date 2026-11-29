@@ -242,6 +242,25 @@
 @media(max-width:1000px){.policy-overview{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:610px){.policy-overview,.policy-preset-grid,.policy-outcome-grid{grid-template-columns:1fr}.policy-heading h3{font-size:17px}}
 @media print{.formula-in-narrative:not([open]){display:none!important}.policy-overview{grid-template-columns:repeat(4,1fr)}.policy-preset-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Autoría integrada: visible al final del análisis, accesible desde la cabecera. */
+.author-mini-link{color:#176f9f;text-decoration:none;font-weight:800;border-bottom:1px solid transparent}
+.author-mini-link:hover,.author-mini-link:focus-visible{color:#0b4e75;border-bottom-color:currentColor}
+.author-section{display:flex;align-items:center;gap:18px;background:linear-gradient(115deg,#f7fbfe,#ffffff 75%);border:1px solid #d8e5ee;border-radius:14px;margin:26px 0 6px;padding:20px 22px;box-shadow:0 3px 14px rgba(21,49,72,.035);scroll-margin-top:100px}
+.author-monogram{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#17354b;color:#fff;display:grid;place-items:center;font-size:16px;letter-spacing:-.05em;font-weight:850}
+.author-copy{flex:1;min-width:0}
+.author-kicker{font-size:9px;font-weight:900;letter-spacing:.13em;color:#447998;margin:0 0 4px}
+.author-copy h3{font-size:17px;font-weight:850;line-height:1.3;letter-spacing:-.025em;margin:0 0 4px;color:#173148}
+.author-profile{font-size:12px;color:#355b74;font-weight:650;margin:0 0 4px;line-height:1.45}
+.author-description{font-size:11.5px;color:#6a8193;line-height:1.55;margin:0;max-width:780px}
+.author-description strong{font-weight:700;color:#405e72}
+.author-links{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;max-width:310px}
+.author-links a{font-size:11px;font-weight:750;color:#2c6488;background:#fff;border:1px solid #d5e3ed;border-radius:8px;padding:8px 10px;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.author-links a:hover,.author-links a:focus-visible{color:#124d73;background:#eaf5fb;border-color:#aad2e9}
+.author-links span{font-size:11px;margin-left:2px;color:#8aaec6}
+@media(max-width:1080px){.author-section{flex-wrap:wrap}.author-links{max-width:none;width:100%;justify-content:flex-start;padding-left:66px}}
+@media(max-width:560px){.author-section{padding:17px;gap:12px}.author-monogram{width:40px;height:40px;flex-basis:40px}.author-links{padding-left:0}.author-copy h3{font-size:15px}}
+@media print{.author-section{box-shadow:none;break-inside:avoid}.author-links a{padding:5px 8px}}
 </style><script id="macro-snapshot" type="application/json">null</script></head><body><div id="app"></div><script>/* Macro Studio · engine 0.1 · pure deterministic rules, no external libraries.
  * Signs are qualitative, not empirical elasticities. All functions can be tested without the UI.
  */
@@ -868,7 +887,7 @@ MS.analyze=analyze;
     ]
   }
 };
-</script><script>/* Macro Studio 1.0 — standalone presentation and qualitative analysis editor. */
+</script><script>/* Macro Studio 5.3 · interfaz autocontenida; motor y secuencias sin modificaciones. */
 'use strict';
 (function(){
   const KEY='macro-studio-visual-v50';
@@ -967,9 +986,23 @@ MS.analyze=analyze;
   const controls=c=>`<div class="controlpanel"><div class="control-main"><label>Enunciado / título<input id="title-input" value="${esc(c.title)}" spellcheck="true"/></label><label>Variable explicativa<select id="shock-input">${Object.entries(MS.MARKETS).map(([market,title])=>`<optgroup label="${esc(title)}">${allShocks().filter(s=>s.market===market).map(s=>`<option value="${esc(s.id)}" ${c.shockId===s.id?'selected':''}>${esc(s.label)}</option>`).join('')}</optgroup>`).join('')}</select></label><label>Variación inicial${c.shockId==='tecnologia_sust'?'<small class="source-direction">El enunciado ya establece la sustitución laboral: DL disminuye.</small>':''}<select id="direction-input" ${c.shockId==='tecnologia_sust'?'disabled':''}><option value="1" ${c.direction>0?'selected':''}>${c.shockId==='tecnologia_sust'?'Sustituye mano de obra → DL ↓':'Aumenta ↑'}</option>${c.shockId==='tecnologia_sust'?'':`<option value="-1" ${c.direction<0?'selected':''}>Disminuye ↓</option>`}</select></label>${['exportaciones','importaciones','ingreso_socios'].includes(c.shockId)?`<label>Predominio entre dos vías<select id="trade-input"><option value="autonomous" ${c.tradeChoice!=='exchange'?'selected':''}>Predomina cambio comercial inicial</option><option value="exchange" ${c.tradeChoice==='exchange'?'selected':''}>Predomina retorno cambiario</option></select></label>`:''}${c.shockId==='ied'?`<label>Ruta económica<select id="route-input"><option value="cambiario" ${c.routeMode!=='dual'?'selected':''}>Inicio cambiario · ruta presentada</option><option value="dual" ${c.routeMode==='dual'?'selected':''}>Dos inicios: inversión nacional y O$</option></select></label>${c.routeMode==='dual'?`<label>Supuesto del efecto neto<select id="dual-input"><option value="exchange" ${c.dualChoice!=='investment'?'selected':''}>Predomina retorno cambiario</option><option value="investment" ${c.dualChoice==='investment'?'selected':''}>Predomina I nacional</option></select></label>`:''}`:''}</div><div class="control-options"><label class="toggle"><input id="second-input" type="checkbox" ${c.showSecond?'checked':''}/> Segundo orden</label><label class="toggle"><input id="is-input" type="checkbox" ${c.showIS?'checked':''}/> Modelo IS–LM–BP</label><label class="toggle"><input id="explain-input" type="checkbox" ${c.showExplanation?'checked':''}/> Explicaciones completas</label><label class="toggle"><input id="policy-input" type="checkbox" ${c.showPolicyMap?'checked':''}/> Diagnóstico de política económica</label>${btn('+ Variable personalizada','custom-shock','outline small')}</div></div>`;
   function balanceSelector(c){const r=analyze(c);if(!c.showSecond||!r.balance?.applicable||c.shockId==='ied'&&c.routeMode==='dual'||['exportaciones','importaciones','ingreso_socios'].includes(c.shockId))return '';
     const b=r.balance;return `<section class="balance-choice" aria-label="Alternativa de segundo orden"><div class="balance-copy"><div class="eyebrow">DECISIÓN DEL EJERCICIO · SECUENCIA ${b.stage}</div><h3>¿Cuál efecto contrapuesto predomina?</h3><p><b>Consumo (C) ${sign(b.channels[0].sign)}</b> por salarios y <b>Inversión (I) ${sign(b.channels[1].sign)}</b> por tasa de interés. ${b.channels[2]?`Además, el tipo de cambio modifica X − M (${sign(b.channels[2].sign)}).`:''} Se desarrolla el canal que predomina en el resultado neto.</p></div><fieldset class="balance-radio"><legend>Resultado para continuar el segundo orden</legend><label class="balance-option ${c.balanceChoice==='consumption'?'chosen':''}"><input type="radio" name="balanceChoice" value="consumption" ${c.balanceChoice==='consumption'?'checked':''}/><span><b>Predomina consumo (C)</b><small>DA ${sign(b.channels[0].sign)} · recálculo de efectos posteriores</small></span></label><label class="balance-option ${c.balanceChoice==='investment'?'chosen':''}"><input type="radio" name="balanceChoice" value="investment" ${c.balanceChoice==='investment'?'checked':''}/><span><b>Predomina inversión (I)</b><small>DA ${sign(b.channels[1].sign)} · recálculo de efectos posteriores</small></span></label>${b.channels[2]?`<label class="balance-option ${c.balanceChoice==='exchange'?'chosen':''}"><input type="radio" name="balanceChoice" value="exchange" ${c.balanceChoice==='exchange'?'checked':''}/><span><b>Predominan exportaciones netas (X − M)</b><small>DA ${sign(b.channels[2].sign)} · se recalculan los efectos posteriores</small></span></label>`:''}</fieldset></section>`;}
-  function topbar(){return `<header class="topbar"><div class="identity"><div class="logomark">M<span>Σ</span></div><div><strong>MACRO STUDIO</strong><small>Simulador gráfico · laboratorio de casos</small></div></div><div class="toptools">${btn('Banco de ejercicios','bank','outline')}${btn('Nueva colección','new-pres','outline')}${btn('Nuevo caso','new-case','outline')}${btn('Modo exposición','present','primary')}${btn('Guardar JSON','export-json','outline')}${btn('Importar JSON','import-json','outline')}${btn('Exportar HTML','export-html','outline')}</div></header>`}
+  function topbar(){return `<header class="topbar"><div class="identity"><div class="logomark">M<span>Σ</span></div><div><strong>MACRO STUDIO</strong><small>Simulador gráfico · laboratorio de casos <span aria-hidden="true">·</span> <a class="author-mini-link" href="#sobre-macro-studio">Autoría</a></small></div></div><div class="toptools">${btn('Banco de ejercicios','bank','outline')}${btn('Nueva colección','new-pres','outline')}${btn('Nuevo caso','new-case','outline')}${btn('Modo exposición','present','primary')}${btn('Guardar JSON','export-json','outline')}${btn('Importar JSON','import-json','outline')}${btn('Exportar HTML','export-html','outline')}</div></header>`}
   function editor(){const c=selected(),p=pres();return `${topbar()}<div class="workspace">${panelList()}<main class="main"><div class="case-heading"><div><div class="eyebrow">${esc(p.title)} <span>/</span> caso ${p.cases.indexOf(c)+1} de ${p.cases.length}</div><h1>${esc(c.title)}</h1><div class="subtitle">Modelo de transmisión entre mercados · ecuaciones, desplazamientos y secuencia causal</div></div><div class="caseactions">${btn('Duplicar','duplicate','outline small')}${btn('Borrar','delete','ghost small')}${btn('Editar párrafos','edit-paragraphs','outline small')}</div></div>${controls(c)}${balanceSelector(c)}${caseSheet(c,false)}${footer()}</main></div>`}
-  function footer(){return `<p class="method-footer">Análisis cualitativo de primer y segundo orden, con números de secuencia, curvas y equilibrios de referencia.</p>`}
+  /* Autoría: sección informativa independiente del motor y de las rutas económicas. */
+  function footer(){return `<section id="sobre-macro-studio" class="author-section" aria-labelledby="author-heading">
+    <div class="author-monogram" aria-hidden="true">JG</div>
+    <div class="author-copy">
+      <div class="author-kicker">SOBRE EL PROYECTO · AUTORÍA Y DESARROLLO</div>
+      <h3 id="author-heading">Juan Ignacio Garbanzo Fallas</h3>
+      <p class="author-profile">Politólogo (UCR) · Estudiante de Economía (Universidad Fidélitas) · Ciencia de datos</p>
+      <p class="author-description">Creador de Macro Studio. Formación en análisis cuantitativo y ciencia de datos, incluido el programa <strong>IBM Data Science Professional Certificate</strong>.</p>
+    </div>
+    <nav class="author-links" aria-label="Enlaces profesionales del autor">
+      <a href="https://www.linkedin.com/in/juan-ignacio-garbanzo-fallas-34ba65219/" target="_blank" rel="noopener noreferrer" aria-label="Perfil de LinkedIn de Juan Ignacio Garbanzo Fallas, abre en pestaña nueva">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/juaniflls" target="_blank" rel="noopener noreferrer" aria-label="Perfil de GitHub de Juan Ignacio Garbanzo Fallas, abre en pestaña nueva">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/juaniflls/macro-studio" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Macro Studio en GitHub, abre en pestaña nueva">Repositorio <span aria-hidden="true">↗</span></a>
+    </nav>
+  </section><p class="method-footer">Análisis cualitativo de primer y segundo orden, con números de secuencia, curvas y equilibrios de referencia.</p>`}
   function stageList(c,r,m){let events=r.changes[m];if(c.showSecond===false)events=events.filter(e=>e.round!=='segundo');let manual=c.manualNumbers?.[m];return manual?.trim()?manual.split(/[\s,;]+/).filter(x=>/^\d{1,2}$/.test(x)).map(Number):events.map(e=>e.stage)}
   function stepDots(c,r,m){const events=(c.showSecond?r.changes[m]:r.changes[m].filter(e=>e.round!=='segundo'));
     const manual=c.manualNumbers?.[m];if(manual?.trim())return manual.split(/[\s,;]+/).filter(x=>/^\d{1,2}$/.test(x)).map(x=>`<span class="stage-dot stage-first">${x}</span>`).join('');
