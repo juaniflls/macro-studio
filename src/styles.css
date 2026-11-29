@@ -241,3 +241,22 @@
 @media(max-width:1000px){.policy-overview{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:610px){.policy-overview,.policy-preset-grid,.policy-outcome-grid{grid-template-columns:1fr}.policy-heading h3{font-size:17px}}
 @media print{.formula-in-narrative:not([open]){display:none!important}.policy-overview{grid-template-columns:repeat(4,1fr)}.policy-preset-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Autoría integrada: visible al final del análisis, accesible desde la cabecera. */
+.author-mini-link{color:#176f9f;text-decoration:none;font-weight:800;border-bottom:1px solid transparent}
+.author-mini-link:hover,.author-mini-link:focus-visible{color:#0b4e75;border-bottom-color:currentColor}
+.author-section{display:flex;align-items:center;gap:18px;background:linear-gradient(115deg,#f7fbfe,#ffffff 75%);border:1px solid #d8e5ee;border-radius:14px;margin:26px 0 6px;padding:20px 22px;box-shadow:0 3px 14px rgba(21,49,72,.035);scroll-margin-top:100px}
+.author-monogram{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#17354b;color:#fff;display:grid;place-items:center;font-size:16px;letter-spacing:-.05em;font-weight:850}
+.author-copy{flex:1;min-width:0}
+.author-kicker{font-size:9px;font-weight:900;letter-spacing:.13em;color:#447998;margin:0 0 4px}
+.author-copy h3{font-size:17px;font-weight:850;line-height:1.3;letter-spacing:-.025em;margin:0 0 4px;color:#173148}
+.author-profile{font-size:12px;color:#355b74;font-weight:650;margin:0 0 4px;line-height:1.45}
+.author-description{font-size:11.5px;color:#6a8193;line-height:1.55;margin:0;max-width:780px}
+.author-description strong{font-weight:700;color:#405e72}
+.author-links{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;max-width:310px}
+.author-links a{font-size:11px;font-weight:750;color:#2c6488;background:#fff;border:1px solid #d5e3ed;border-radius:8px;padding:8px 10px;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.author-links a:hover,.author-links a:focus-visible{color:#124d73;background:#eaf5fb;border-color:#aad2e9}
+.author-links span{font-size:11px;margin-left:2px;color:#8aaec6}
+@media(max-width:1080px){.author-section{flex-wrap:wrap}.author-links{max-width:none;width:100%;justify-content:flex-start;padding-left:66px}}
+@media(max-width:560px){.author-section{padding:17px;gap:12px}.author-monogram{width:40px;height:40px;flex-basis:40px}.author-links{padding-left:0}.author-copy h3{font-size:15px}}
+@media print{.author-section{box-shadow:none;break-inside:avoid}.author-links a{padding:5px 8px}}
