@@ -23,10 +23,10 @@
 ---
 
 <p align="center">
-  <img src="assets/brand/social-preview.svg" alt="Macro Studio: identidad visual y vista del mapa causal y modelo IS–LM–BP" width="100%" />
+  <img src="assets/brand/social-preview-inclinado.webp" alt="Macro Studio: presentación inclinada del mapa causal y del modelo IS–LM–BP" width="100%" />
 </p>
 
-<p align="center"><a href="./assets/brand/social-preview.png">Imagen para Social Preview (PNG)</a> · <a href="./assets/brand/logo.png">Logotipo (PNG)</a> · <a href="./assets/brand/logo.svg">Logotipo vectorial (SVG)</a></p>
+<p align="center"><a href="./assets/brand/social-preview-inclinado.webp">Portada del README (WebP)</a> · <a href="./assets/brand/social-preview.png">Social Preview (PNG)</a> · <a href="./assets/brand/logo.png">Logotipo (PNG)</a> · <a href="./assets/brand/logo.svg">Logotipo vectorial (SVG)</a></p>
 
 ## El laboratorio
 
