@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 5.3 — Identidad visual y presentación general (2026-12-01)
+
+- Se adopta un logotipo vectorial con el monograma MΣ y una ruta causal, integrado en la cabecera sin dependencias externas.
+- Se añade la presentación de marca para el README y la imagen PNG de Social Preview.
+- Se generalizan los rótulos visibles del banco de ejercicios y las notas de fórmulas sin modificar los escenarios docentes.
+- El motor económico y las referencias permanecen inalterados; el notebook sigue generando `index.html`.
+
+
 ## 5.3.0 — 2026-11-24
 
 - Se revisa la interpretación IS–LM–BP para diferenciar el resultado visible en el gráfico y la inferencia cualitativa sin magnitudes calibradas.

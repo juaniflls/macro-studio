@@ -43,4 +43,27 @@ with sync_playwright() as pw:
         narrative.first.screenshot(path=str(OUT / "08-interpretacion-is-lm-bp.png"), animations="disabled")
     assert len(list(OUT.glob("*.png"))) == 8
     assert not errors, errors
+    # Recursos de marca vectoriales: PNG reproducibles para icono y social preview.
+    import base64
+    brand_dir = ROOT / "assets" / "brand"
+    brand_dir.mkdir(parents=True, exist_ok=True)
+    for source, output, width, height in (
+        ("logo.svg", "logo.png", 512, 512),
+        ("social-preview.svg", "social-preview.png", 1280, 640),
+    ):
+        svg_file = brand_dir / source
+        assert svg_file.is_file(), f"Falta el recurso de identidad visual: {svg_file}"
+        data = base64.b64encode(svg_file.read_bytes()).decode("ascii")
+        branding_page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
+        branding_page.set_content(
+            f'<html><body style="margin:0;background:transparent">'
+            f'<img src="data:image/svg+xml;base64,{data}" width="{width}" height="{height}" '
+            f'style="display:block;width:{width}px;height:{height}px"></body></html>',
+            wait_until="load",
+        )
+        branding_page.locator("img").screenshot(
+            path=str(brand_dir / output), animations="disabled", timeout=15000
+        )
+        assert (brand_dir / output).stat().st_size > 2000
+        branding_page.close()
     browser.close()

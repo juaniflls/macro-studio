@@ -8,6 +8,10 @@ report_dir.mkdir(parents=True,exist_ok=True)
 errors=[];checks={};examples={};count=0
 # Evita publicar HTML con marcadores de conflictos Git no resueltos.
 checks['no_unresolved_merge_conflicts']=not any(marker in html for marker in ('<<<<<<<', '=======', '>>>>>>>'))
+checks['branding_logo_in_html']='aria-label="Logotipo de Macro Studio"' in html and '<svg' in html
+checks['branding_bank_neutral']='Preguntas y escenarios de referencia' in html and 'Preguntas documentadas del profesor' not in html
+checks['branding_logo_vector']=(root/'assets'/'brand'/'logo.svg').is_file()
+checks['branding_banner_vector']=(root/'assets'/'brand'/'social-preview.svg').is_file()
 # Integridad del repositorio: un solo generador, galería sin duplicados y fuentes rastreables.
 checks['single_official_notebook']=[p.name for p in root.glob('*.ipynb')]==['Macro_Studio_5_3_Notebook_Generador.ipynb']
 gallery_references=re.findall(r'assets/screenshots/actuales/([a-z0-9-]+\.png)', (root/'README.md').read_text(encoding='utf-8'))

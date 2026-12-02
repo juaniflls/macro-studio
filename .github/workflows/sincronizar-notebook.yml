@@ -62,7 +62,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html src/engine.js src/app.js src/styles.css src/references.js assets/screenshots/actuales
+          git add index.html src/engine.js src/app.js src/styles.css src/references.js assets/screenshots/actuales assets/brand
           if git diff --cached --quiet; then
             echo "Aplicación y capturas sincronizadas."
           else

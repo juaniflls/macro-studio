@@ -22,6 +22,12 @@
 
 ---
 
+<p align="center">
+  <img src="assets/brand/social-preview.svg" alt="Macro Studio: identidad visual y vista del mapa causal y modelo IS–LM–BP" width="100%" />
+</p>
+
+<p align="center"><a href="./assets/brand/social-preview.png">Imagen para Social Preview (PNG)</a> · <a href="./assets/brand/logo.png">Logotipo (PNG)</a> · <a href="./assets/brand/logo.svg">Logotipo vectorial (SVG)</a></p>
+
 ## El laboratorio
 
 Macro Studio transforma una variable económica y su dirección de cambio en **gráficas, consecuencias explicadas y una ruta causal navegable**. El objetivo es estudiar cómo se transmite un cambio entre los mercados, no solamente observar cuatro gráficos aislados.
@@ -112,7 +118,7 @@ python -m pip install jupyterlab
 jupyter lab
 ~~~
 
-Al modificar el notebook en la rama principal, GitHub Actions regenera la aplicación, ejecuta las pruebas, actualiza la galería y publica la versión web.
+Al modificar el notebook en la rama principal, GitHub Actions regenera `index.html`, ejecuta las pruebas, actualiza la galería y genera los PNG de identidad visual. El despliegue posterior publica la versión web.
 
 ## Estructura
 
@@ -125,6 +131,7 @@ macro-studio/
 │   ├── app.js
 │   ├── references.js
 │   └── styles.css
+├── assets/brand/                         # Identidad visual y Social Preview
 ├── assets/screenshots/actuales/
 ├── scripts/capturar_vistas.py
 ├── tests/test_app.py
