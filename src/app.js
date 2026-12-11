@@ -64,6 +64,13 @@
   for(const col of state.presentations){
     if(col.id==='p-clase' && col.title==='Ejercicios de clase · 17 noviembre')col.title='Casos de referencia';
   }
+  // Enlace de escenario opcional: no altera el caso predeterminado del público.
+  if(new URLSearchParams(window.location.search).get('caso')==='emigracion-laboral'){
+    const collection=state.presentations.find(p=>p.id==='p-start')||state.presentations[0];
+    let linked=collection.cases.find(c=>c.routeTag==='emigracion-laboral');
+    if(!linked){linked=mkcase('¿Qué sucede si aumenta la emigración laboral fuera de Costa Rica?','migracion_salida',1);linked.routeTag='emigracion-laboral';collection.cases.push(linked);}
+    state.activePres=collection.id;state.activeCase=linked.id;
+  }
   state.activePres ||=state.presentations[0].id;
   let mode='editor',slideIndex=0,help=false,toastT,diagnosticPoint={Y:42,i:77};
   const pres=()=>state.presentations.find(p=>p.id===state.activePres)||state.presentations[0];

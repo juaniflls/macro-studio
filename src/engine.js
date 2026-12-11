@@ -286,14 +286,14 @@ function analyze(spec={},extra=[]){
     add('labor',2,'dl',inc,`Debido a que la producción nacional Y ${verb(inc)} en bienes y servicios (secuencia 1), la demanda laboral DL ${verb(inc)}, por lo que los salarios ${plural(inc)}.`,['goods:1']);
     add('money',2,'md',inc,`Debido a que Y ${verb(inc)} en bienes y servicios (secuencia 1), las transacciones y la demanda de dinero Md ${plural(inc)}, por lo que la tasa de interés ${verb(inc)}.`,['goods:1']);
     add('fx',2,'ds',inc,`Debido a que Y ${verb(inc)} en bienes y servicios (secuencia 1), las importaciones y la demanda de dólares D$ ${plural(inc)}; el tipo de cambio ${verb(inc)}.`,['goods:1']);
+    add('fx',3,'os',inc,`La demanda monetaria Md cambió en secuencia 2 y la tasa nacional i ${verb(inc)}; según el canal i nacional → ingreso de divisas, la oferta de dólares O$ ${verb(inc)}. Esta reacción cambiaria ocurre en secuencia 3 y NO es causa de otro nodo 3.`,['money:2']);
     const opts=[{key:'consumption',label:'Salarios → consumo C',sign:inc},{key:'investment',label:'Tasa de interés → inversión I',sign:-inc},{key:'exchange',label:'Tipo de cambio → X−M',sign:inc}];
     const net=balanceFor(3,opts,['labor:2','money:2','fx:2']);
     add('goods',3,'da',net,`En la secuencia 2 los salarios ${plural(inc)} y C ${verb(inc)}; la tasa de interés ${verb(inc)} y la inversión I ${verb(-inc)}; el tipo de cambio ${verb(inc)} y X−M ${verb(inc)}. ${balance.note}.`,['labor:2','money:2','fx:2'],'net',choice!=='investment');
     add('labor',4,'dl',net,`Como la producción nacional volvió a ${verb(net)} por el efecto 3 de bienes y servicios, DL ${verb(net)} y los salarios ${plural(net)}.`,['goods:3']);
     add('money',4,'md',net,`Como la producción nacional volvió a ${verb(net)} por el efecto 3 de bienes y servicios, la demanda de dinero Md ${verb(net)} y la tasa de interés ${verb(net)}.`,['goods:3']);
-    add('fx',4,'ds',net,`Como la producción nacional volvió a ${verb(net)} por el efecto 3 de bienes y servicios, las importaciones y D$ ${plural(net)}.`,['goods:3']);
     step(1,`Cambio autónomo de DA (${arrow(inc)}).`);step(2,`La producción Y ${arrow(inc)} afecta simultáneamente DL, Md y D$.`);
-    step(3,`Retorno único a DA mediante C, I y X−M: ${balance.note}.`);step(4,`Nueva Y ${arrow(net)} produce el segundo efecto en DL, Md y D$.`);
+    step(3,`Retorno único a DA mediante C, I y X−M: ${balance.note}.`);step(4,`Nueva Y ${arrow(net)} produce el segundo efecto en DL y Md; la secuencia cambiaria 3 fue causada por i del paso 2.`);
   }
   function laborShock(){
     const w=sh.curve==='ol'?-inc:inc;
