@@ -115,6 +115,8 @@ with sync_playwright() as pw:
  checks['HTML_export']=len((report_dir/'html_export_validation.html').read_text())>100000
  # reglas nuevas de Macro Studio 5.1 (sin retirar ninguna prueba previa)
  checks['money_no_same_sequence_edges']=page.evaluate("""()=>{let a=MS.analyze({shockId:'expansion_monetaria',direction:1,balanceChoice:'consumption',routeMode:'cambiario'});return a.edges.every(e=>Number(e.from.split(':')[1])<Number(e.to.split(':')[1]))&&a.changes.goods.length===2&&a.changes.goods[1].parents.join(',')==='fx:2'}""")
+ checks['fiscal_decrease_fx_stage3']=page.evaluate("""()=>{const r=MS.analyze({shockId:'gasto_publico',direction:-1,balanceChoice:'consumption',routeMode:'cambiario'});return r.changes.fx.length===2&&r.changes.fx[0].stage===2&&r.changes.fx[0].curve==='ds'&&r.changes.fx[1].stage===3&&r.changes.fx[1].curve==='os'&&r.changes.fx[1].parents.includes('money:2')&&r.edges.every(edge=>Number(edge.from.split(':')[1])<Number(edge.to.split(':')[1]));}""")
+ checks['migration_begins_ol_minus']=page.evaluate("""()=>{const r=MS.analyze({shockId:'migracion_salida',direction:1,routeMode:'cambiario'});return r.changes.labor[0].stage===1&&r.changes.labor[0].curve==='ol'&&r.changes.labor[0].sign===-1&&r.changes.goods[0].stage===2}""")
  checks['fiscal_expansion_starts_goods']=page.evaluate("""()=>{let a=MS.analyze({shockId:'gasto_publico',direction:1,routeMode:'cambiario'});return a.changes.goods[0].stage===1&&a.changes.goods[0].sign===1&&a.islm.lm===0&&a.islm.is>0}""")
  checks['formulario_cuatro_mercados']=page.locator('.formula-library').count()>=1
  # exposure

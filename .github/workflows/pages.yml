@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'casos/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -33,6 +34,7 @@ jobs:
         run: |
           mkdir -p sitio
           cp index.html sitio/index.html
+          if [ -d casos ]; then cp -R casos sitio/casos; fi
           touch sitio/.nojekyll
       - name: Empaquetar aplicación
         uses: actions/upload-pages-artifact@v3
